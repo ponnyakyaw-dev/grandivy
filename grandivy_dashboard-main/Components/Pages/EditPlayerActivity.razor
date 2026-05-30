@@ -1,0 +1,47 @@
+@page "/edit-player-activity/{id:guid}"
+@attribute [Authorize(Roles="Admin")]
+
+<PageTitle>Edit PlayerActivity</PageTitle>
+
+<RadzenColumn SizeMD=12>
+    <RadzenAlert Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Danger"
+        Visible="@errorVisible">Cannot save PlayerActivity</RadzenAlert>
+    <RadzenTemplateForm TItem="Grandivydashboard.Models.App.PlayerActivity" Data="@playerActivity"
+        Visible="@(playerActivity != null)" Submit="@FormSubmit">
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Player" Component="Player" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDropDown Data="@playersForPlayerId" TextProperty="Username" ValueProperty="Id" AllowClear=true
+                    Placeholder="Choose Player" style="display: block; width: 100%"
+                    @bind-Value="@playerActivity.PlayerId" Name="PlayerId" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Last Login Time" Component="LastLoginTime" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDatePicker DateFormat="dd/MM/yyyy" style="display: block; width: 100%"
+                    @bind-Value="@playerActivity.LastLoginTime" Name="LastLoginTime" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Last Logout Time" Component="LastLogoutTime" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDatePicker DateFormat="dd/MM/yyyy" style="display: block; width: 100%"
+                    @bind-Value="@playerActivity.LastLogoutTime" Name="LastLogoutTime" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center"
+            JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton ButtonStyle="ButtonStyle.Primary" ButtonType="ButtonType.Submit" Icon="save" Text="Save"
+                Variant="Variant.Flat" />
+            <RadzenButton ButtonStyle="ButtonStyle.Light" Text="Cancel" Variant="Variant.Flat"
+                Click="@CancelButtonClick" />
+        </RadzenStack>
+    </RadzenTemplateForm>
+</RadzenColumn>

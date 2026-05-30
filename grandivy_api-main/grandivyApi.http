@@ -1,0 +1,6 @@
+@grandivyApi_HostAddress = http://localhost:5144
+
+GET {{grandivyApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

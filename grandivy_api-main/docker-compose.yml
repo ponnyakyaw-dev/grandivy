@@ -1,0 +1,13 @@
+services:
+  app:
+    container_name: grandivy_api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: grand
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    restart: always
+   

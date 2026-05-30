@@ -1,0 +1,20 @@
+@page "/image-view/{id:guid}"
+@inject Radzen.DialogService dialogService
+@inject Grandivydashboard.AppService lotoService
+@using Grandivydashboard.Models.App
+
+<RadzenStack AlignItems="AlignItems.Center" class="rz-mx-auto rz-my-12">
+    <RadzenImage Path="@(transaction.Evident)" />
+</RadzenStack>
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private Transaction transaction;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        transaction = await lotoService.GetTransactionById(Id);
+    }
+}

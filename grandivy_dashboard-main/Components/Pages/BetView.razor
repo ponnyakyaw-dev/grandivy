@@ -1,0 +1,25 @@
+@page "/betview/{Id:guid}"
+
+<RadzenStack Gap="1rem" Orientation="Orientation.Vertical" JustifyContent="JustifyContent.SpaceBetween"
+    Style="height: 100%;">
+
+    <RadzenDataGrid @ref="grid0" ColumnWidth="200px" AllowFiltering="true" FilterMode="FilterMode.Advanced"
+        AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@(new int[] { 5, 10, 20, 30 })
+        Data="@betViews" TItem="Grandivydashboard.Models.App.BetViewViewModel">
+        <Columns>
+            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.BetViewViewModel" Property="ViewAt" Title="View At">
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.BetViewViewModel" Property="ViewAt" Title="Time Difference">
+                <Template Context="betView">
+                    @GetRelativeTime(betView.ViewAt)
+                </Template>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+
+    <RadzenStack Visible="@ShowClose" Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End"
+        Gap="0.5rem">
+        <RadzenButton Click="@((args) => DialogService.Close(true))" Variant="Variant.Flat" Text="Close"
+            Style="width: 120px" />
+    </RadzenStack>
+</RadzenStack>

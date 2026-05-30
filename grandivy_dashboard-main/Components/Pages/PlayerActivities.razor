@@ -1,0 +1,58 @@
+@page "/player-activities"
+@attribute [Authorize]
+
+<PageTitle>PlayerActivities</PageTitle>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenText Text="PlayerActivities" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+                <RadzenSplitButton Icon="get_app" Text="Export" Click="@ExportClick" Variant="Variant.Flat" Shade="Shade.Lighter">
+                    <RadzenSplitButtonItem Text="Excel" Value="xlsx" />
+                    <RadzenSplitButtonItem Text="CSV" Value="csv" />
+                </RadzenSplitButton>
+                @* <RadzenButton Icon="add_circle_outline" Text="Add" Click="@AddButtonClick" Variant="Variant.Flat" /> *@
+            </RadzenStack>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenTextBox Placeholder="Search ..." style="display: block; width: 100%" @oninput="@Search" aria-label="Search by all string columns" />
+    <RadzenRow>
+      <RadzenColumn SizeMD=12>
+        <RadzenDataGrid @ref="grid0" ColumnWidth="200px"   AllowFiltering="true" FilterMode="FilterMode.Advanced" AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@(new int[]{5, 10, 20, 30})
+            Data="@playerActivities" TItem="Grandivydashboard.Models.App.PlayerActivity" RowSelect="@EditRow">
+            <Columns>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.PlayerActivity" Property="Player.Username" Title="Player">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.PlayerActivity" Property="LoginIP" Title="IP Address">
+                </RadzenDataGridColumn>
+                 <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.PlayerActivity" Property="Location" Title="Location">
+                    <Template Context="data">
+                        <span style="white-space: normal; word-break: break-word; display: block;">@data.Location</span>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.PlayerActivity" Property="BrowserType" Title="Device Type">
+                    <Template Context="data">
+                       <span style="white-space: normal; word-break: break-word; display: block;">@data.BrowserType</span>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.PlayerActivity" Property="LastLoginTime" Title="Last Login Time">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.PlayerActivity" Property="LastLogoutTime" Title="Last Logout Time">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.PlayerActivity" Filterable="false" Sortable="false" Width="70px" TextAlign="TextAlign.Center">
+                    <Template Context="playerActivity">
+
+                        <RadzenButton ButtonStyle="ButtonStyle.Danger" Icon="delete" Size="ButtonSize.Medium"
+                            Shade="Shade.Lighter" Variant="Variant.Flat"
+                            Click=@(args => GridDeleteButtonClick(args, playerActivity)) @onclick:stopPropagation="true" />
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+
+        </RadzenDataGrid>
+
+    </RadzenColumn>
+  </RadzenRow>
+</RadzenStack>

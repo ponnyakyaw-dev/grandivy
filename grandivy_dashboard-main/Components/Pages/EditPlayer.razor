@@ -1,0 +1,131 @@
+@page "/edit-player/{id:guid}"
+@attribute [Authorize(Roles="Admin")]
+
+<PageTitle>Edit Player</PageTitle>
+
+<RadzenColumn SizeMD=12>
+    <RadzenAlert Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Danger"
+        Visible="@errorVisible">Cannot save Player</RadzenAlert>
+    <RadzenTemplateForm TItem="Grandivydashboard.Models.App.Player" Data="@player" Visible="@(player != null)"
+        Submit="@FormSubmit">
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Username" Component="Username" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@player.Username" Name="Username" />
+                <RadzenRequiredValidator Component="Username" Text="Username is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Name" Component="Name" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@player.Name" Name="Name" />
+                <RadzenRequiredValidator Component="Name" Text="Name is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Player Invitation Code" Component="PlayerInvitationCode" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDropDown Data="@playerInvitationCodesForInvitationId" TextProperty="InvitationCode"
+                    ValueProperty="Id" AllowClear=true Placeholder="Choose PlayerInvitationCode"
+                    style="display: block; width: 100%" @bind-Value="@player.InvitationId" Name="InvitationId" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Password Hash" Component="Password" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@player.Password" Name="Password" />
+                <RadzenRequiredValidator Component="Password" Text="Password is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Password Salt" Component="PasswordSalt" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@player.PasswordSalt"
+                    Name="PasswordSalt" />
+                <RadzenRequiredValidator Component="PasswordSalt" Text="PasswordSalt is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Fund Password" Component="FundPassword" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@player.FundPassword"
+                    Name="FundPassword" />
+                <RadzenRequiredValidator Component="FundPassword" Text="FundPassword is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Created At" Component="CreatedAt" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDatePicker DateFormat="dd/MM/yyyy" style="display: block; width: 100%"
+                    @bind-Value="@player.CreatedAt" Name="CreatedAt" />
+                <RadzenRequiredValidator Component="CreatedAt" Text="CreatedAt is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Last Login At" Component="LastLoginAt" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDatePicker DateFormat="dd/MM/yyyy" style="display: block; width: 100%"
+                    @bind-Value="@player.LastLoginAt" Name="LastLoginAt" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Failed Login Attempts" Component="FailedLoginAttempts" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenNumeric style="display: block; width: 100%" @bind-Value="@player.FailedLoginAttempts"
+                    Name="FailedLoginAttempts" />
+                <RadzenRequiredValidator Component="FailedLoginAttempts" Text="FailedLoginAttempts is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Is Locked" Component="IsLocked" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenCheckBox @bind-Value="@player.IsLocked" Name="IsLocked" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Lockout End" Component="LockoutEnd" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDatePicker DateFormat="dd/MM/yyyy" style="display: block; width: 100%"
+                    @bind-Value="@player.LockoutEnd" Name="LockoutEnd" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Status" Component="Status" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenNumeric style="display: block; width: 100%" @bind-Value="@player.Status" Name="Status" />
+                <RadzenRequiredValidator Component="Status" Text="Status is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center"
+            JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton ButtonStyle="ButtonStyle.Primary" ButtonType="ButtonType.Submit" Icon="save" Text="Save"
+                Variant="Variant.Flat" />
+            <RadzenButton ButtonStyle="ButtonStyle.Light" Text="Cancel" Variant="Variant.Flat"
+                Click="@CancelButtonClick" />
+        </RadzenStack>
+    </RadzenTemplateForm>
+</RadzenColumn>

@@ -1,0 +1,118 @@
+@page "/players"
+@attribute [Authorize]
+@using Grandivydashboard.Models.App
+
+<PageTitle>Players</PageTitle>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenText Text="Players" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center"
+                JustifyContent="JustifyContent.End" Gap="0.5rem" Visible="true">
+                <RadzenSplitButton Icon="get_app" Text="Export" Click="@ExportClick" Variant="Variant.Flat"
+                    Shade="Shade.Lighter">
+                    <RadzenSplitButtonItem Text="Excel" Value="xlsx" />
+                    <RadzenSplitButtonItem Text="CSV" Value="csv" />
+                </RadzenSplitButton>
+                <RadzenButton Icon="add_circle_outline" Text="Add" Click="@AddButtonClick" Variant="Variant.Flat"
+                    Visible="false" />
+            </RadzenStack>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenTextBox Placeholder="Search ..." style="display: block; width: 100%" @oninput="@Search"
+        aria-label="Search by all string columns" />
+    <RadzenRow>
+        <RadzenColumn SizeMD=12>
+            <RadzenDataGrid @ref="grid0" ColumnWidth="200px" AllowFiltering="true" FilterMode="FilterMode.Advanced" 
+            AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@(new int[]{5, 10, 20, 30})
+            Data="@players" TItem="Grandivydashboard.Models.App.Player" RowSelect="@EditRow" RowExpand="@RowExpand">
+                <Template Context="player">
+                    <RadzenDataGrid AllowFiltering="true" AllowPaging="true" TItem="Grandivydashboard.Models.App.Bet"
+                        AllowSorting="true" Data="@player.Bets">
+                        <Columns>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Bet" Property="Round" Title="Game Table">
+                                <Template Context="bet">
+                                    <div style="display: flex; align-items: center;">
+                                        <span>@($"{bet.Round.Room.SubRooms.First().Name} >> {bet.GameTableName}")</span>
+                                    </div>
+                                </Template>
+                            </RadzenDataGridColumn>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Bet" Property="Amount" Title="Amount">
+                            </RadzenDataGridColumn>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Bet" Property="Status" Title="Status">
+                            </RadzenDataGridColumn>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Bet" Property="Payout" Title="Payout">
+                            </RadzenDataGridColumn>  
+                        </Columns>
+                    </RadzenDataGrid>
+                </Template>
+                <Columns>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="Status" Title="Online"
+                        Width="150px">
+                        <Template Context="player">
+                            <RadzenIcon Icon="radio_button_checked"
+                                IconColor="@(player.Status == PlayerStatus.Active ? "green" : "grey")" />
+                        </Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="Username" Title="Username">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="Name" Title="Name">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="CreatedAt" Title="Created At">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="LastLoginAt"
+                        Title="Last Login At">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="FailedLoginAttempts"
+                        Title="Failed Login Attempts">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="IsLocked" Title="Is Locked">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Title="Agent"
+                                Filterable="false">
+                                <Template Context="data">
+                                    @Security.User.Name
+                                </Template>
+                    </RadzenDataGridColumn>
+                     <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="PlayerInvitationCode.InvitationCode" Title="InvitationCodes">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Filterable="false" Sortable="false"
+                        Width="300px" TextAlign="TextAlign.Center" Title="Reset">
+                        <Template Context="player">
+                            <RadzenButton ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Medium" Text="Password" Style="margin-right: 0.5rem"
+                                Shade="Shade.Default" Variant="Variant.Flat"
+                                Click=@(() => PasswordDialog(player)) @onclick:stopPropagation="true" />
+                            <RadzenButton ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Medium" Text="FundPass" Style="margin-right: 0.5rem"
+                                Shade="Shade.Default" Variant="Variant.Flat"
+                                Click=@(() => FundPasswordDialog(player)) @onclick:stopPropagation="true" />
+                        </Template>
+                    </RadzenDataGridColumn>
+
+                    <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Filterable="false" Sortable="false"
+                        Width="150px" TextAlign="TextAlign.Center" Title="Actions">
+                        <Template Context="player">
+                            <RadzenButton ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Medium" Text="@IsBanned(player)" Style="margin-right: 0.5rem"
+                                Shade="Shade.Default" Variant="Variant.Flat"
+                                Click=@(args => GridPlayerBanButtonClick(args, player)) @onclick:stopPropagation="true" />
+                        </Template>
+                    </RadzenDataGridColumn>
+
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Filterable="false" Sortable="false"
+                      Width="300px" TextAlign="TextAlign.Center" Title="Transfer">
+                        <Template Context="player">
+                            <RadzenButton 
+                                ButtonStyle="@(player.Transfer ? ButtonStyle.Success : ButtonStyle.Danger)" 
+                                Icon="@(player.Transfer ? "toggle_off" : "toggle_on")" 
+                                Size="ButtonSize.Medium" 
+                                Text="@(player.Transfer ? "Active" : "Inactive")"
+                                Click="@(() => TransferAction(player))"
+                                @onclick:stopPropagation="true" />
+                        </Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+            </RadzenDataGrid>
+        </RadzenColumn>
+    </RadzenRow>
+</RadzenStack>

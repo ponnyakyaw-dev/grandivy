@@ -1,0 +1,75 @@
+@page "/settings"
+@attribute [Authorize]
+
+<PageTitle>Settings</PageTitle>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenText Text="Settings" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+                @* <RadzenButton Icon="add_circle_outline" Text="Add" Click="@AddButtonClick" Variant="Variant.Flat" /> *@
+            </RadzenStack>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenRow>
+      <RadzenColumn SizeMD=12>
+        <RadzenDataGrid @ref="grid0" ColumnWidth="200px"   AllowFiltering="true" FilterMode="FilterMode.Advanced" AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@(new int[]{5, 10, 20, 30})
+            Data="@settings" TItem="Grandivydashboard.Models.App.Setting" RowSelect="@EditRow">
+            <Columns>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="Title" Title="Title">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="BannerText" Title="Banner Text">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="ContactUsLink" Title="ContactUs Link">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="Logo" Title="Logo">
+                    <Template Context="setting">
+                        @if (setting.Logo != null)
+                        {
+                            <RadzenImage Path="@setting.Logo" Style="width: 250px; height: 70px;" class="" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="Banner" Title="Banner">
+                <Template Context="setting">
+                        @if (setting.Banner != null)
+                        {
+                            <RadzenImage Path="@setting.Banner" Style="width: 200px; height: 100px;" class="" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                 <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="Banner" Title="Banner">
+                <Template Context="setting">
+                        @if (setting.BannerTwo != null)
+                        {
+                            <RadzenImage Path="@setting.BannerTwo" Style="width: 200px; height: 100px;" class="" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="ERCWalletAddress" Title="ERC Wallet">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="ERCQrCode" Title="ECR Qr Code">
+                    <Template Context="setting">
+                        @if (setting.ERCQrCode != null)
+                        {
+                            <RadzenImage Path="@setting.ERCQrCode" Style="width: 100px; height: 100px;" class="" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="TRCWalletAddress" Title="TRC Wallet">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Setting" Property="TRCQrCode" Title="TCR Qr Code">
+                    <Template Context="setting">
+                        @if (setting.TRCQrCode != null)
+                        {
+                            <RadzenImage Path="@setting.TRCQrCode" Style="width: 100px; height: 100px;" class="" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </RadzenColumn>
+  </RadzenRow>
+</RadzenStack>

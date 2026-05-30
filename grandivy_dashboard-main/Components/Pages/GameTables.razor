@@ -1,0 +1,43 @@
+@page "/game-tables"
+@attribute [Authorize]
+
+<PageTitle>Game Tables</PageTitle>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenText Text="GameTables" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+                <RadzenSplitButton Icon="get_app" Text="Export" Click="@ExportClick" Variant="Variant.Flat" Shade="Shade.Lighter">
+                    <RadzenSplitButtonItem Text="Excel" Value="xlsx" />
+                    <RadzenSplitButtonItem Text="CSV" Value="csv" />
+                </RadzenSplitButton>
+            </RadzenStack>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenTextBox Placeholder="Search ..." style="display: block; width: 100%" @oninput="@Search" aria-label="Search by all string columns" />
+    <RadzenRow>
+      <RadzenColumn SizeMD=12>
+        <RadzenDataGrid @ref="grid0" ColumnWidth="200px"   AllowFiltering="true" FilterMode="FilterMode.Advanced" AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@(new int[]{5, 10, 20, 30})
+            Data="@gameTables" TItem="Grandivydashboard.Models.App.GameTable" RowSelect="@EditRow">
+            <Columns>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.GameTable" Property="SubRoom.Room.Name" Title="Room">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.GameTable" Property="SubRoom.Name" Title="Sub Room">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.GameTable" Property="FirstLayoutName" Title="First Layout Name">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.GameTable" Property="FirstOdds" Title="First Odds">
+                </RadzenDataGridColumn>
+                 <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.GameTable" Property="SecondLayoutName" Title="Second Layout Name">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.GameTable" Property="SecondOdds" Title="Second Odds">
+                </RadzenDataGridColumn>
+            </Columns>
+
+        </RadzenDataGrid>
+
+    </RadzenColumn>
+  </RadzenRow>
+</RadzenStack>

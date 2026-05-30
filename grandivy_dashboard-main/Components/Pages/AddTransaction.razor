@@ -1,0 +1,90 @@
+@page "/add-transaction"
+@using Grandivydashboard.Models.App
+@attribute [Authorize(Roles="Admin")]
+
+<PageTitle>Add Transaction</PageTitle>
+<RadzenColumn SizeMD=12>
+    <RadzenAlert Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Danger"
+        Visible="@errorVisible">Cannot save Transaction</RadzenAlert>
+    <RadzenTemplateForm TItem="Grandivydashboard.Models.App.Transaction" Data="@transaction" Visible="@(transaction != null)"
+        Submit="@FormSubmit">
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Player" Component="Player" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDropDownDataGrid Data="@playersForPlayerId" TextProperty="Username" ValueProperty="Id"
+                    Placeholder="Choose Player" style="display: block; width: 100%" @bind-Value="@transaction.PlayerId"
+                    Name="PlayerId" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Transaction Type" Component="TransactionType" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDropDown Data="@AllowedTransactionTypes" @bind-Value="@selectedEnum" Style="width: 100%">
+                    <Template Context="TransactionType">
+                        @TransactionType
+                    </Template>
+                </RadzenDropDown>
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Amount" Component="Amount" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenNumeric style="display: block; width: 100%" @bind-Value="@transaction.Amount" Name="Amount" />
+                <RadzenRequiredValidator Component="Amount" Text="Amount is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Status" Component="Status" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDropDown Data="@AllowedTransactionStatus" @bind-Value="@selectedStatus" Style="width: 100%">
+                    <Template Context="TransactionStatus">
+                        @TransactionStatus
+                    </Template>
+                </RadzenDropDown>
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Evident" Component="Evident" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@transaction.Evident" Name="Evident" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Payment Method" Component="PaymentMethod" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@transaction.PaymentMethod"
+                    Name="PaymentMethod" />
+                <RadzenRequiredValidator Component="PaymentMethod" Text="PaymentMethod is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Payment Address" Component="PaymentAddress" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@transaction.PaymentAddress"
+                    Name="PaymentAddress" />
+                <RadzenRequiredValidator Component="PaymentAddress" Text="PaymentAddress is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center"
+            JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton ButtonStyle="ButtonStyle.Primary" ButtonType="ButtonType.Submit" Icon="save" Text="Save"
+                Variant="Variant.Flat" />
+            <RadzenButton ButtonStyle="ButtonStyle.Light" Text="Cancel" Variant="Variant.Flat"
+                Click="@CancelButtonClick" />
+        </RadzenStack>
+    </RadzenTemplateForm>
+</RadzenColumn>

@@ -1,0 +1,25 @@
+@inherits LayoutComponentBase
+
+<RadzenDialog />
+<RadzenNotification />
+<RadzenTooltip />
+<RadzenContextMenu />
+
+<RadzenLayout style="background: url('images/login.jpg'); background-size: cover;">
+    <RadzenBody>
+        <RadzenStack JustifyContent="Radzen.JustifyContent.Center" Class="rz-mx-auto rz-p-4"
+            Style="max-width: 600px; height: 100%;">
+            <RadzenCard class="rz-shadow-3 rz-border-radius-4"
+                style="padding: 0; overflow: hidden; background-color: var(--rz-base-background-color);">
+                <RadzenRow Gap="0">
+                    <RadzenColumn Size="12" SizeSM="12" class="rz-p-12">
+                        @Body
+                    </RadzenColumn>
+                </RadzenRow>
+            </RadzenCard>
+            <RadzenText Text="Grandivydashboard v1.0.0, Copyright Ⓒ 2024" TextStyle="Radzen.Blazor.TextStyle.Caption"
+                TextAlign="Radzen.TextAlign.Center" Style="width: 100%; margin-top: 20px"
+                TagName="Radzen.Blazor.TagName.P" />
+        </RadzenStack>
+    </RadzenBody>
+</RadzenLayout>

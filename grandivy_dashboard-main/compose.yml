@@ -1,0 +1,12 @@
+services:
+  app:
+    container_name: grandivy_dashboard
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: grandivy_admin
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "443:443"
+    restart: always

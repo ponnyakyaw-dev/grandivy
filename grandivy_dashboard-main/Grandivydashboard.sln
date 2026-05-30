@@ -1,0 +1,25 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.0.0
+MinimumVisualStudioVersion = 17.0.0.0
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Grandivydashboard", "Grandivydashboard.csproj", "{586C5C83-1034-45BF-B447-31E74D279B28}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{586C5C83-1034-45BF-B447-31E74D279B28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{586C5C83-1034-45BF-B447-31E74D279B28}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{586C5C83-1034-45BF-B447-31E74D279B28}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{586C5C83-1034-45BF-B447-31E74D279B28}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {85726957-6D5D-4A90-A7C5-EF3FFC16E279}
+	EndGlobalSection
+EndGlobal

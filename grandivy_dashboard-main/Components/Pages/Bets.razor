@@ -1,0 +1,107 @@
+@page "/bets"
+@using Grandivydashboard.Models.App
+@attribute [Authorize]
+
+<PageTitle>Bets</PageTitle>
+<RadzenAlert Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Primary"
+        Visible="@loadingInitialBet">Loading bets please wait!</RadzenAlert>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenText Text="Bets" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+                <RadzenSplitButton Icon="get_app" Text="Export" Click="@ExportClick" Variant="Variant.Flat" Shade="Shade.Lighter">
+                    <RadzenSplitButtonItem Text="Excel" Value="xlsx" />
+                    <RadzenSplitButtonItem Text="CSV" Value="csv" />
+                </RadzenSplitButton>
+            </RadzenStack>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenTextBox Placeholder="Search ..." style="display: block; width: 100%" @oninput="@Search" aria-label="Search by all string columns" />
+    <RadzenRow>
+      <RadzenColumn SizeMD=12>
+        <!-- The DataGrid now uses the BetViewModel instead of the Bet model -->
+        <RadzenDataGrid @ref="grid0"
+                AllowFiltering="true"
+                AllowPaging="true"
+                AllowSorting="true"
+                FilterMode="FilterMode.Advanced"
+                ShowPagingSummary="true"
+                PageSize="10"
+                PageSizeOptions=@(new int[]{5, 10, 20, 30})
+                Data="@betViewModels"
+                Count="@totalCount"
+                LoadData="@LoadBets"
+                TItem="BetViewModel"
+                ColumnWidth="200px">
+
+            <Columns>
+                <RadzenDataGridColumn TItem="BetViewModel" Property="betViewModels.Bet.Player.Username" Title="Player">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="BetViewModel" Property="Round" Title="Game Table">
+                    <Template Context="betVm">
+                        <div style="display: flex; align-items: center;">
+                            <span>@($"{betVm.Bet.SubRoom.Name} >> {betVm.Bet.GameTableName}")</span>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+
+                <RadzenDataGridColumn TItem="BetViewModel" Property="betViewModels.Bet.Amount" Title="Amount">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="BetViewModel" Property="betViewModels.Bet.Status" Title="Status">
+                    <Template Context="betVm">
+                        @(((Grandivydashboard.Models.App.BetStatus)betVm.Bet.BetStatus).ToString())
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="BetViewModel" Property="betViewModels.Bet.Payout" Title="Payout">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="BetViewModel" Title="Calculated Result" Filterable="false" Sortable="false">
+                    <Template Context="betVm">
+                        <div style="display: flex; align-items: center;">
+                            <span>@CalculatedResult(betVm)</span>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="BetViewModel" Title="Last View At">
+    <Template Context="betVm">
+    <RadzenButton 
+                    Variant="Variant.Text" 
+                    Click="@(() => OpenDialog(betVm.Bet))" 
+                    Text="Bet View" 
+                    ButtonStyle="ButtonStyle.Primary" />
+        
+    </Template>
+</RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="BetViewModel" Title="Change Bet" Filterable="false" Sortable="false" Width="600px" TextAlign="TextAlign.Center">
+                    <Template Context="betVm">
+                        @if (betVm.Bet.SubRoom.GameModel == "Global10" && betVm.Bet.BetStatus != BetStatus.Cancel && betVm.Bet.BetStatus != BetStatus.Lose && betVm.Bet.Payout == 0 && betVm.Bet.SubRoom.Name == "TOP1+2") {
+                            
+                            <RadzenStack  Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.Center">
+                                <!-- The @bind-Value is now bound to a property on the 'BetViewModel' object -->
+                                <RadzenSelectBar TValue="string" @bind-Value="betVm.SelectedGameName" Change="@(() => ChangeBet(betVm))">
+                                    <Items>
+                                        @foreach (var gameTable in GetGameTables(betVm.Bet)) {
+                                            <RadzenSelectBarItem Value="@(gameTable.FirstLayoutName)" Text="@gameTable.FirstLayoutName" />
+                                            <RadzenSelectBarItem Value="@(gameTable.SecondLayoutName)" Text="@gameTable.SecondLayoutName" />
+                                        }
+                                    </Items>
+                                </RadzenSelectBar>
+                            </RadzenStack>
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+
+                @* <RadzenDataGridColumn TItem="BetViewModel" Filterable="false" Sortable="false" Width="70px" TextAlign="TextAlign.Center"></RadzenDataGridColumn>
+                    <Template Context="betVm">
+                        <RadzenButton ButtonStyle="ButtonStyle.Danger" Icon="delete" Size="ButtonSize.Medium"
+                            Shade="Shade.Lighter" Variant="Variant.Flat"
+                            Click=@(args => GridDeleteButtonClick(args, betVm.Bet)) @onclick:stopPropagation="true" />
+                    </Template>
+                </RadzenDataGridColumn> *@
+            </Columns>
+        </RadzenDataGrid>
+      </RadzenColumn>
+  </RadzenRow>
+</RadzenStack>

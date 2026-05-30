@@ -1,0 +1,88 @@
+@page "/add-room"
+@attribute [Authorize]
+
+<PageTitle>Add Room</PageTitle>
+<RadzenColumn SizeMD=12>
+    <RadzenAlert Shade="Shade.Lighter" Variant="Variant.Flat" Size="AlertSize.Small" AlertStyle="AlertStyle.Danger"
+        Visible="@errorVisible">Cannot save Room</RadzenAlert>
+    <RadzenTemplateForm TItem="Grandivydashboard.Models.App.Room" Data="@room" Visible="@(room != null)" Submit="@FormSubmit">
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Game" Component="Game" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenDropDown Data="@gamesForGameId" TextProperty="Name" ValueProperty="Id" AllowClear=true
+                    Placeholder="Choose Game" style="display: block; width: 100%" @bind-Value="@room.GameId"
+                    Name="GameId" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Balance Requirement" Component="BalanceRequirement" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenNumeric style="display: block; width: 100%" @bind-Value="@room.BalanceRequirement"
+                    Name="BalanceRequirement" />
+                <RadzenRequiredValidator Component="BalanceRequirement" Text="BalanceRequirement is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Min Bet" Component="MinBet" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenNumeric style="display: block; width: 100%" @bind-Value="@room.MinBet" Name="MinBet" />
+                <RadzenRequiredValidator Component="MinBet" Text="MinBet is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Name" Component="Name" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenTextBox style="display: block; width: 100%" @bind-Value="@room.Name" Name="Name" />
+                <RadzenRequiredValidator Component="Name" Text="Name is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Sort" Component="Sort" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                <RadzenNumeric style="display: block; width: 100%" @bind-Value="@room.Sort" Name="Sort" />
+                <RadzenRequiredValidator Component="Sort" Text="Sort is required" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+            <RadzenColumn SizeMD="3">
+                <RadzenLabel Text="Sort" Component="Sort" style="width: 100%" />
+            </RadzenColumn>
+            <RadzenColumn SizeMD="9">
+                @if (!string.IsNullOrEmpty(@room.Image))
+                {
+                    <RadzenImage style="display: block; width: 100%" Path="@room.Image" Name="Image" />
+                }
+                <RadzenFileInput @bind-Value=@image @bind-FileName=@fileName @bind-FileSize=@fileSize TValue="string"
+                    Style="width: 100%" Change=@(args => OnChange(args, "FileInput")) Error=@(args => OnError(args,
+                    "FileInput"))
+                    InputAttributes="@(new Dictionary<string,object>(){ { "aria-label", "select file" }})" />
+            </RadzenColumn>
+        </RadzenRow>
+        <RadzenRow style="margin-bottom: 1rem">
+                <RadzenColumn SizeMD="3">
+                    <RadzenLabel Text="Crated At" Component="CreatedAt" style="width: 100%" />
+                </RadzenColumn>
+                <RadzenColumn SizeMD="9">
+                    <RadzenDatePicker @bind-Value="@room.CreatedAt" Name="CreatedAt" Style="width: 100%; display: block;" />
+                    <RadzenRequiredValidator Component="CreatedAt" Text="Created Date is required" />
+                </RadzenColumn>
+        </RadzenRow>
+        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center"
+            JustifyContent="JustifyContent.End" Gap="0.5rem">
+            <RadzenButton ButtonStyle="ButtonStyle.Primary" ButtonType="ButtonType.Submit" Icon="save" Text="Save"
+                Variant="Variant.Flat" />
+            <RadzenButton ButtonStyle="ButtonStyle.Light" Text="Cancel" Variant="Variant.Flat"
+                Click="@CancelButtonClick" />
+        </RadzenStack>
+    </RadzenTemplateForm>
+</RadzenColumn>

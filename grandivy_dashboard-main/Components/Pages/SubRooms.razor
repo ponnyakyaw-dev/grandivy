@@ -1,0 +1,63 @@
+@page "/sub-rooms"
+@attribute [Authorize]
+
+<PageTitle>SubRooms</PageTitle>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenText Text="SubRooms" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+                <RadzenSplitButton Icon="get_app" Text="Export" Click="@ExportClick" Variant="Variant.Flat" Shade="Shade.Lighter">
+                    <RadzenSplitButtonItem Text="Excel" Value="xlsx" />
+                    <RadzenSplitButtonItem Text="CSV" Value="csv" />
+                </RadzenSplitButton>
+            </RadzenStack>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenTextBox Placeholder="Search ..." style="display: block; width: 100%" @oninput="@Search" aria-label="Search by all string columns" />
+    <RadzenRow>
+      <RadzenColumn SizeMD=12>
+        <RadzenDataGrid @ref="grid0" ColumnWidth="200px"   AllowFiltering="true" FilterMode="FilterMode.Advanced" AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@(new int[]{5, 10, 20, 30})
+            Data="@subRooms" TItem="Grandivydashboard.Models.App.SubRoom" RowExpand="GameTableExpand">
+            <Template Context="subroom">
+                <RadzenDataGrid ColumnWidth="200px" AllowFiltering="true" AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" 
+                    PageSizeOptions=@(new int[]{5, 10, 20, 30}) SelectionMode="DataGridSelectionMode.Single" @bind-Value=@selectedRecords
+                    Data="@subroom.GameTables" TItem="Grandivydashboard.Models.App.GameTable" RowRender=@(args => RowRender(args, subroom))>
+                    <Columns>
+                        <RadzenDataGridColumn Property="FirstLayoutName" Title="First Layout Name">
+                        </RadzenDataGridColumn>
+                        <RadzenDataGridColumn Property="FirstOdds" Title="First Odds">
+                        </RadzenDataGridColumn>
+                        <RadzenDataGridColumn Property="SecondLayoutName" Title="Second Layout Name">
+                        </RadzenDataGridColumn>
+                        <RadzenDataGridColumn Property="SecondOdds" Title="Second Odds">
+                        </RadzenDataGridColumn>
+                    </Columns>
+
+                </RadzenDataGrid>
+            </Template>
+            <Columns>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.SubRoom" Property="Room.Name" Title="Game - Room">
+                    <Template Context="subroom">
+                        <div style="display: flex; align-items: center;">
+                            <span><strong>@($"{subroom.Room.Game.Name} - {subroom.Room.Name}")</strong></span>
+                        </div>
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.SubRoom" Property="Name" Title="Sub Room">
+                </RadzenDataGridColumn>
+            </Columns>
+
+        </RadzenDataGrid>
+
+    </RadzenColumn>
+  </RadzenRow>
+</RadzenStack>
+<style>
+    .my-class td {
+        border-top: 1px solid black;
+        border-bottom: 1px solid black;
+    }
+</style>

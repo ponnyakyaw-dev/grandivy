@@ -1,0 +1,97 @@
+@page "/transactions"
+@page "/transactions/{RelatedId:guid}"
+@page "/transactions/{RelatedId:guid}/{Record}"
+
+@using Grandivydashboard.Models.App
+@attribute [Authorize]
+
+<PageTitle>Transactions</PageTitle>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenText Text="Transactions" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+                <RadzenSplitButton Icon="get_app" Text="Export" Click="@ExportClick" Variant="Variant.Flat" Shade="Shade.Lighter">
+                    <RadzenSplitButtonItem Text="Excel" Value="xlsx" />
+                    <RadzenSplitButtonItem Text="CSV" Value="csv" />
+                </RadzenSplitButton>
+                <RadzenButton Icon="add_circle_outline" Text="Add" Click="@AddButtonClick" Variant="Variant.Flat" />
+            </RadzenStack>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenTextBox Placeholder="Search ..." style="display: block; width: 100%" @oninput="@Search" aria-label="Search by all string columns" />
+    <RadzenRow>
+      <RadzenColumn SizeMD=12>
+        <RadzenDataGrid @ref="grid0" ColumnWidth="200px"   AllowFiltering="true" FilterMode="FilterMode.Advanced" AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@(new int[]{5, 10, 20, 30})
+            Data="@transactions" TItem="Grandivydashboard.Models.App.Transaction" RowSelect="@EditRow">
+            <Columns>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Property="Player.Username" Title="Player">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Property="TransactionType" Title="Transaction Type">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Property="Amount" Title="Amount">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Property="Status" Title="Status">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Property="TransactionTime" Title="Transaction Time">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Property="PaymentMethod" Title="Payment Method">
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Property="Evident" Title="Proof" Width="150px">
+                    <Template Context="transaction">
+                        @if (transaction.Evident != null)
+                        {
+                            <RadzenImage Path="@transaction.Evident" Style="width: 100px; height: 100px;" class=""  Click=@(args => ImageClick(args, transaction)) />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Property="PaymentAddress" Title="Payment Address">
+                </RadzenDataGridColumn>
+               <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Filterable="false" Sortable="false" Width="165px" TextAlign="TextAlign.Center">
+                    <Template Context="transaction">
+                        @if (transaction.TransactionType == TransactionType.Withdrawal && transaction.Status != TransactionStatus.Reject)
+                        {
+                            <RadzenButton ButtonStyle="ButtonStyle.Secondary" Icon="local_atm" Size="ButtonSize.Medium" Text="Withdraw"
+                                Style="margin-right: 0.5rem"
+                                Shade="Shade.Lighter" Variant="Variant.Flat"
+                                Disabled="@IsTransactionSuccessful(transaction)"
+                                Click=@(args => GridWithdrawButtonClick(args, transaction)) @onclick:stopPropagation="true" />
+                        }
+                        @if (transaction.TransactionType == TransactionType.Deposit && transaction.Status!=TransactionStatus.Reject)
+                        {
+                            <RadzenButton ButtonStyle="ButtonStyle.Secondary" Icon="local_atm" Size="ButtonSize.Medium" Text="Deposit"
+                                Style="margin-right: 0.5rem"
+                                Shade="Shade.Lighter" Variant="Variant.Flat"
+                                Disabled="@IsTransactionSuccessful(transaction)"
+                                Click=@(args => GridDepositButtonClick(args, transaction)) @onclick:stopPropagation="true" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn>
+
+                <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Transaction" Filterable="false" Sortable="false" Width="165px" TextAlign="TextAlign.Center">
+                    <Template Context="transaction">
+                        @if (transaction.TransactionType == TransactionType.Withdrawal && transaction.Status != TransactionStatus.Success)
+                        {
+                            <RadzenButton ButtonStyle="ButtonStyle.Danger" Icon="block" Size="ButtonSize.Medium" Text="Reject"
+                                Shade="Shade.Lighter" Variant="Variant.Flat"
+                                Disabled="@IsTransactionReject(transaction)"
+                                Click="@(args => GridWithdrawRejectButtonClick(args, transaction))" @onclick:stopPropagation="true" />
+                        }
+                        @if(transaction.TransactionType==TransactionType.Deposit && transaction.Status!=TransactionStatus.Success)
+                        {
+                              <RadzenButton ButtonStyle="ButtonStyle.Danger" Icon="block" Size="ButtonSize.Medium" Text="Reject"
+                                Shade="Shade.Lighter" Variant="Variant.Flat"
+                                Disabled="@IsTransactionReject(transaction)"
+                                Click="@(args => GridDepositRejectButtonClick(args, transaction))" @onclick:stopPropagation="true" />
+                        }
+                    </Template>
+                </RadzenDataGridColumn> 
+              
+
+            </Columns>
+        </RadzenDataGrid>
+    </RadzenColumn>
+  </RadzenRow>
+</RadzenStack>

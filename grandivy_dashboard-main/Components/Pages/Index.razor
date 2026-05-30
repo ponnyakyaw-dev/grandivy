@@ -1,0 +1,80 @@
+@page "/"
+@attribute [Authorize]
+<PageTitle>Dashboard</PageTitle>
+<RadzenRow Gap="5" RowGap="5">
+    <RadzenColumn Size="12">
+        <RadzenStack class="rz-p-0 rz-p-md-12">
+            <RadzenCardGroup Responsive="@responsive">
+                <RadzenCard Variant="@variant" Style="margin-bottom: 1rem; margin-right: 1rem;">
+                    <RadzenStack JustifyContent="JustifyContent.SpaceBetween" Gap="1rem">
+                        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Start"
+                            JustifyContent="JustifyContent.SpaceBetween">
+                            <RadzenText TextStyle="TextStyle.H6">Total Players</RadzenText>
+                            <RadzenText TextStyle="TextStyle.H2" class="rz-m-0">
+                                @(totalPlayerCount.ToString("N0"))
+                            </RadzenText>
+                        </RadzenStack>
+                        @* <RadzenProgressBar @bind-Value=@teamOneProgress ShowValue="false"
+                            Style="--rz-progressbar-height: 1rem;" /> *@
+                    </RadzenStack>
+                </RadzenCard>
+                <RadzenCard Variant="@variant" Style="margin-bottom: 1rem; margin-left: 1rem; margin-right: 1rem;">
+                    <RadzenStack JustifyContent="JustifyContent.SpaceBetween" Gap="1rem">
+                        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Start"
+                            JustifyContent="JustifyContent.SpaceBetween">
+                            <RadzenText TextStyle="TextStyle.H6">Last 7 days Bets</RadzenText>
+                            <RadzenText TextStyle="TextStyle.H2" class="rz-m-0">
+                                @(totalBetCountLast7Days.ToString("N0"))
+                            </RadzenText>
+                        </RadzenStack>
+                        @* <RadzenProgressBar @bind-Value=@teamTwoProgress ShowValue="false"
+                            Style="--rz-progressbar-height: 1rem;" /> *@
+                    </RadzenStack>
+                </RadzenCard>
+                <RadzenCard Variant="@variant" Style="margin-bottom: 1rem; margin-left: 1rem;">
+                    <RadzenStack JustifyContent="JustifyContent.SpaceBetween" Gap="1rem">
+                        <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Start"
+                            JustifyContent="JustifyContent.SpaceBetween">
+                            <RadzenText TextStyle="TextStyle.H6">Total Games</RadzenText>
+                            <RadzenText TextStyle="TextStyle.H2" class="rz-m-0">
+                                @(totalGameCount.ToString("N0"))
+                            </RadzenText>
+                        </RadzenStack>
+
+                    </RadzenStack>
+                </RadzenCard>
+            </RadzenCardGroup>
+            
+            <RadzenCardGroup Responsive="@responsive">
+                <RadzenCard Variant="@variant" Style="margin-bottom: 1rem; margin-right: 1rem;">
+                    <RadzenDataGrid @ref="grid0" ColumnWidth="200px"   AllowFiltering="true" AllowPaging="true" PageSizeOptions=@(new int[]{5, 10, 20, 30})
+                        Data="@players" TItem="Grandivydashboard.Models.App.Player">
+                        <Columns>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="Status" Title="Online" Width="150px">
+                                <Template Context="player">
+                                    <RadzenIcon Icon="radio_button_checked" IconColor="green" />
+                                </Template>
+                            </RadzenDataGridColumn>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="Username" Title="Username">
+                            </RadzenDataGridColumn>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Player" Property="Name" Title="Name">
+                            </RadzenDataGridColumn>
+                        </Columns>
+
+                    </RadzenDataGrid>
+                </RadzenCard>
+                <RadzenCard Variant="@variant" Style="margin-bottom: 1rem; margin-left: 1rem;">
+                    <RadzenDataGrid @ref="grid1" ColumnWidth="200px"   AllowFiltering="true" FilterMode="FilterMode.Advanced" AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@(new int[]{5, 10, 20, 30})
+                        Data="@notifications" TItem="Grandivydashboard.Models.App.Notification" RowSelect="@OpenDialog">
+                        <Columns>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Notification" Property="Player.Username" Title="Player">
+                            </RadzenDataGridColumn>
+                            <RadzenDataGridColumn TItem="Grandivydashboard.Models.App.Notification" Property="Message" Title="Message">
+                            </RadzenDataGridColumn>
+                        </Columns>
+                    </RadzenDataGrid>
+                </RadzenCard>
+            </RadzenCardGroup>
+        </RadzenStack>
+    </RadzenColumn>
+</RadzenRow>
